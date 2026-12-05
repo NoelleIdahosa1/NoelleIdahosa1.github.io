@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 40'%3E%3Ccircle cx='18' cy='20' r='14' fill='%23FF2E93'/%3E%3Crect x='22' y='8' width='24' height='24' rx='4' fill='%236C2BFF' fill-opacity='.9'/%3E%3C/svg%3E">
+<meta name="description" content="Noelle Idahosa is an instructional designer who uses AI to build interactive sandbox simulations, scenario-based e-learning, and digital and instructor-led training.">
+<meta property="og:title" content="Noelle Idahosa | Instructional Designer">
+<meta property="og:description" content="Noelle Idahosa is an instructional designer who uses AI to build interactive sandbox simulations, scenario-based e-learning, and digital and instructor-led training.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta property="og:image" content="noelle-photo.jpg">
+<title>Noelle Idahosa | Instructional Designer</title>
+<style>
+  :root{
+    --ink:#14102B; --ink2:#1E1840; --pink:#FF2E93; --pink-soft:#FFD6EA;
+    --violet:#6C2BFF; --yellow:#FFD23F; --teal:#00D1B2; --paper:#FFFBF5; --line:#E9E3F5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .ph{background:var(--yellow);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:99px;text-transform:uppercase;vertical-align:middle;margin-left:6px;white-space:nowrap}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:var(--ink);border-bottom:3px solid var(--pink)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:900;color:#fff;text-decoration:none;font-size:20px;letter-spacing:-.02em}
+  .logo span{color:var(--pink)}
+  .menu-btn{display:none;background:var(--pink);color:#fff;border:2px solid #fff;border-radius:99px;font-family:inherit;font-weight:800;font-size:13px;padding:6px 14px;cursor:pointer}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav a.l{color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+  nav a.l:hover{color:var(--yellow)}
+
+  /* HERO */
+  .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:84px 0 100px}
+  .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.9}
+  .b1{width:380px;height:380px;background:var(--pink);right:-90px;top:-120px}
+  .b2{width:240px;height:240px;background:var(--violet);right:160px;bottom:-130px}
+  .b3{width:90px;height:90px;background:var(--yellow);right:60px;bottom:70px}
+  .b4{width:46px;height:46px;background:var(--teal);right:330px;top:60px}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:center}
+  .hero-photo{width:300px;height:300px;border-radius:50%;object-fit:cover;object-position:50% 30%;background:#fff;border:6px solid var(--pink);box-shadow:10px 10px 0 var(--yellow)}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-photo{order:-1;width:200px;height:200px}}
+  .eyebrow{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:99px;margin-bottom:22px}
+  h1{font-size:clamp(40px,7vw,84px);line-height:1;font-weight:900;letter-spacing:-.035em;max-width:760px}
+  h1 em{font-style:normal;color:var(--pink)}
+  h1 u{text-decoration-color:var(--yellow);text-decoration-thickness:6px;text-underline-offset:8px}
+  .hero p.sub{font-size:20px;max-width:560px;margin:24px 0 32px;color:#DCD6F5}
+  .btn{display:inline-block;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:12px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:.12s;cursor:pointer;font-size:15px;font-family:inherit}
+  .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+  .btn.pink{background:var(--pink);color:#fff;border-color:#fff;box-shadow:5px 5px 0 var(--yellow)}
+  .btn.pink:hover{box-shadow:3px 3px 0 var(--yellow)}
+  .btn.ghost{background:transparent;color:#fff;border-color:#fff;box-shadow:5px 5px 0 var(--violet);margin-left:10px}
+  .btn.small{padding:8px 14px;font-size:13px;box-shadow:3px 3px 0 var(--ink);border-radius:8px}
+
+  /* SECTIONS */
+  section{padding:84px 0}
+  h2{font-size:clamp(30px,4.5vw,50px);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-bottom:12px}
+  h2 .hl{background:var(--pink);color:#fff;padding:0 10px;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .lead{font-size:18px;color:#4A4268;max-width:680px;margin-bottom:36px}
+  .tag{display:inline-block;font-weight:800;font-size:12px;padding:4px 12px;border-radius:99px;margin:0 6px 6px 0;border:2px solid var(--ink)}
+  .t1{background:var(--pink-soft)}.t2{background:#E3D9FF}.t3{background:#CFF7EF}.t4{background:#FFF0B8}
+
+  /* FEATURED SIM */
+  #featured{background:linear-gradient(180deg,var(--pink-soft),#fff 70%)}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:30px}
+  .meta div{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:14px 16px;box-shadow:4px 4px 0 var(--violet)}
+  .meta b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px}
+  .mode{display:inline-flex;border:3px solid var(--ink);border-radius:10px;overflow:hidden}
+  .mode button{border:0;background:#fff;font-weight:700;font-size:13px;font-family:inherit;padding:8px 14px;cursor:pointer}
+  .mode button.on{background:var(--ink);color:#fff}
+  .progress{flex:1;min-width:180px;height:14px;background:#fff;border:3px solid var(--ink);border-radius:99px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--violet));transition:width .3s}
+  .coach{background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;margin-bottom:16px;font-weight:600;border-left:8px solid var(--yellow)}
+  .coach.bad{border-left-color:var(--pink);animation:shake .3s}
+  .coach.good{border-left-color:var(--teal)}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  /* FAKE SYSTEM */
+  .sys{border:4px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;box-shadow:10px 10px 0 var(--ink)}
+  .sys-bar{background:var(--ink);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:13px}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .sys-bar .url{margin-left:12px;background:var(--ink2);padding:3px 14px;border-radius:99px;color:#B9B0E0;flex:1;max-width:380px}
+  .sys-body{display:grid;grid-template-columns:260px 1fr;min-height:400px}
+  .queue{background:#F6F2FF;border-right:3px solid var(--ink);padding:14px}
+  .queue h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B6290;margin-bottom:10px}
+  .tk{background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-size:14px}
+  .tk small{display:block;color:#7A7299}
+  .tk:hover{border-color:var(--violet)}
+  .tk.sel{border-color:var(--pink);background:var(--pink-soft)}
+  .detail{padding:22px;position:relative}
+  .empty{color:#9A92B8;text-align:center;margin-top:90px;font-weight:700}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .badge{font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:#FFF0B8;border:2px solid var(--ink)}
+  .badge.ok{background:#CFF7EF}
+  .panel{border:3px dashed var(--violet);border-radius:12px;padding:14px;margin-top:14px;background:#FAF7FF}
+  .panel label{font-weight:700;font-size:13px;display:block;margin-bottom:6px}
+  select{font:inherit;padding:8px 10px;border:3px solid var(--ink);border-radius:8px;width:100%;max-width:300px;background:#fff}
+  .hidden{display:none}
+  .sbtn{font-weight:800;font-size:14px;font-family:inherit;border:3px solid var(--ink);background:var(--violet);color:#fff;padding:9px 16px;border-radius:9px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+  .sbtn:hover{transform:translate(1px,1px)}
+  .sbtn.alt{background:var(--teal);color:var(--ink)}
+  .guided .target{animation:pulse 1.2s infinite;outline:4px solid var(--pink);outline-offset:3px}
+  @keyframes pulse{50%{outline-color:var(--yellow);outline-offset:7px}}
+  .done-banner{background:var(--teal);border:3px solid var(--ink);border-radius:12px;padding:14px;margin-top:16px;font-weight:800}
+
+  /* CHEAT SHEET */
+  .cheat{margin-top:34px;background:var(--yellow);border:4px solid var(--ink);border-radius:18px;padding:26px 28px;box-shadow:8px 8px 0 var(--pink);position:relative}
+  .cheat h3{font-size:26px;font-weight:900;margin-bottom:4px}
+  .cheat .sub{margin-bottom:16px;font-weight:600}
+  .cheat ol{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+  .cheat li{counter-increment:s;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 14px 10px 54px;position:relative;font-size:15px}
+  .cheat li::before{content:counter(s);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;display:grid;place-items:center}
+  .cheat li.now{background:var(--pink);color:#fff}
+  .cheat li.now::before{background:#fff;color:var(--pink)}
+  .cheat li.done{background:#CFF7EF;text-decoration:line-through;text-decoration-color:rgba(20,16,43,.4)}
+  .cheat li.done::before{content:"✓";background:var(--teal);color:var(--ink)}
+  .tip{margin-top:16px;font-weight:700}
+
+  /* FIT + ILT */
+  .fit{margin-top:44px}
+  .fit h3{font-size:28px;font-weight:900;letter-spacing:-.02em;margin-bottom:16px}
+  .fitgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .fitc{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:20px}
+  .fitc:nth-child(1){box-shadow:6px 6px 0 var(--pink)}.fitc:nth-child(2){box-shadow:6px 6px 0 var(--violet)}.fitc:nth-child(3){box-shadow:6px 6px 0 var(--teal)}.fitc:nth-child(4){box-shadow:6px 6px 0 var(--yellow)}
+  .fitc .ic{font-size:26px;display:block;margin-bottom:6px}
+  .fitc h4{font-size:17px;margin-bottom:4px}
+  #ilt{background:var(--yellow)}
+  #ilt .split{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+  #ilt .lead{color:#3A2F00}
+  .mini{background:#fff;border:4px solid var(--ink);border-radius:18px;padding:22px;box-shadow:8px 8px 0 var(--pink)}
+  .mini h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);margin-bottom:10px}
+  .mini ul{list-style:none}
+  .mini li{display:flex;gap:10px;padding:8px 0;border-bottom:2px dashed var(--line);font-weight:600;font-size:15px}
+  .mini li:last-child{border:0}
+  .mini li b{min-width:62px;color:var(--violet)}
+  @media(max-width:760px){#ilt .split{grid-template-columns:1fr}}
+
+  .crmwrap{margin-top:60px}
+  .crmframe{border:4px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:10px 10px 0 var(--ink);background:#fff;margin-top:6px}
+  .crmframe iframe{display:block;width:100%;height:1180px;border:0}
+  .crmlink{margin-top:12px;font-weight:700}
+  @media(max-width:820px){.crmframe iframe{height:1420px}}
+  /* PROJECT 2 */
+  #project2{background:var(--ink);color:#fff}
+  #project2 .lead{color:#C9C2E8}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .card{background:#fff;color:var(--ink);border:4px solid #fff;border-radius:18px;padding:26px;box-shadow:8px 8px 0 var(--pink)}
+  .card .num{font-size:13px;font-weight:900;letter-spacing:.08em;color:var(--violet);text-transform:uppercase}
+  .card h3{font-size:24px;margin:6px 0 10px;letter-spacing:-.02em}
+  .shot{height:150px;border-radius:12px;margin:14px 0;border:3px dashed var(--ink);background:repeating-linear-gradient(45deg,var(--pink-soft),var(--pink-soft) 12px,#fff 12px,#fff 24px);display:grid;place-items:center;font-weight:800;color:var(--ink)}
+
+  .mock{margin:14px 0;border-radius:12px;border:3px solid var(--ink);overflow:hidden;line-height:0}
+  .stat{height:150px;border-radius:12px;margin:14px 0;border:3px solid var(--ink);background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;display:grid;place-items:center;text-align:center;font-weight:800}
+  .stat b{display:block;font-size:56px;line-height:1;letter-spacing:-.03em}
+  .dlg{margin-top:30px;background:#fff;color:var(--ink);border:4px solid #fff;border-radius:18px;padding:26px;box-shadow:8px 8px 0 var(--yellow)}
+  .dlg h3{font-size:22px;margin-bottom:4px}
+  .dlg .sm{color:#6B6290;margin-bottom:14px;font-size:14px}
+  .ln{padding:10px 14px;border-radius:12px;margin-top:8px;max-width:720px;font-size:15px}
+  .ln b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .ln.a{background:#E3D9FF}.ln.m{background:var(--pink-soft);margin-left:auto}
+  .mods{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .mods span{background:#fff;color:var(--ink);font-weight:800;font-size:13px;padding:6px 14px;border-radius:99px;border:3px solid var(--pink)}
+
+  /* SKILLS / ABOUT / CONTACT */
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .skill{border:3px solid var(--ink);border-radius:16px;padding:22px;background:#fff}
+  .skill:nth-child(1){box-shadow:6px 6px 0 var(--pink)}.skill:nth-child(2){box-shadow:6px 6px 0 var(--violet)}.skill:nth-child(3){box-shadow:6px 6px 0 var(--teal)}
+  .skill h3{margin-bottom:6px}
+  #about{background:var(--pink-soft)}
+  .about{display:grid;grid-template-columns:240px 1fr;gap:34px;align-items:center}
+  .avatar{width:240px;height:240px;border-radius:50%;background:conic-gradient(var(--pink),var(--violet),var(--teal),var(--yellow),var(--pink));border:5px solid var(--ink);display:grid;place-items:center;font-size:70px;font-weight:900;color:#fff;text-shadow:3px 3px 0 var(--ink)}
+  #contact{background:var(--violet);color:#fff;text-align:center}
+  #contact .lead{margin-left:auto;margin-right:auto;color:#E3D9FF}
+  footer{background:var(--ink);color:#B9B0E0;text-align:center;padding:22px;font-size:14px}
+  footer b{color:var(--pink)}
+
+  @media(max-width:760px){
+    .menu-btn{display:block}
+    nav ul{display:none;position:absolute;top:60px;left:0;right:0;background:var(--ink);flex-direction:column;gap:0;padding:6px 24px 14px;border-bottom:3px solid var(--pink)}
+    nav ul.open{display:flex}
+    nav ul li a{display:block;padding:10px 0}
+    .sys-body{grid-template-columns:1fr}
+    .queue{border-right:0;border-bottom:3px solid var(--ink)}
+    .about{grid-template-columns:1fr;text-align:center}.avatar{margin:auto;width:180px;height:180px;font-size:52px}
+    .btn.ghost{margin:12px 0 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">noelle<span>.</span>idahosa</a>
+    <button class="menu-btn" id="menubtn" type="button" aria-expanded="false" aria-controls="navlist">☰ Menu</button>
+    <ul id="navlist">
+      <li><a class="l" href="#featured">Simulation examples</a></li>
+      <li><a class="l" href="#ilt">ILT</a></li>
+      <li><a class="l" href="#skills">Skills</a></li>
+      <li><a class="l" href="#about">About</a></li>
+      <li><a class="l" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <div class="wrap">
+    <div class="hero-txt">
+    <span class="eyebrow">Instructional Designer</span>
+    <h1>Simulations that turn <u>"I think I can"</u> into <em>"I've done this."</em></h1>
+    <p class="sub">Hi, I'm Noelle Idahosa. I use AI to build sandbox experiences that look like your real systems, so learners can click, fail, and get it right before it counts.</p>
+    <a class="btn pink" href="#featured">Simulation examples</a>
+    <a class="btn ghost" href="#contact">Say hello</a>
+    </div>
+    <img class="hero-photo" src="noelle-photo.jpg" alt="Noelle Idahosa">
+  </div>
+</header>
+
+<div style="background:var(--yellow);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);padding:22px 0">
+  <div class="wrap" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+    <span style="background:var(--ink);color:#fff;font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:99px;white-space:nowrap">How I build</span>
+    <p style="flex:1;min-width:260px;font-size:17px;font-weight:600"><b>AI helps me build faster. Adult learning theory shapes what I build.</b> Every simulation is designed around how adults learn best: real tasks, immediate feedback, and room to practice safely.</p>
+  </div>
+</div>
+
+<!-- FEATURED SIMULATION -->
+<section id="featured">
+  <div class="wrap">
+    <span class="tag t1">Featured project</span><span class="tag t2">AI-assisted build</span><span class="tag t3">Sandbox simulation</span>
+    <h2>Process a refund, <span class="hl">risk-free.</span></h2>
+    <p class="lead">A fake support console where learners practice a real workflow without touching a real system. Try it below, then check the cheat sheet.</p>
+
+    <div class="toolbar">
+      <div class="mode" id="mode">
+        <button class="on" data-m="guided">Guided</button>
+        <button data-m="challenge">Challenge</button>
+      </div>
+      <div class="progress"><i id="bar"></i></div>
+      <button class="btn small" id="reset" style="background:#fff">Reset</button>
+    </div>
+    <div class="coach" id="coach">Your task: a customer wants a refund for a damaged order. Start by opening their ticket.</div>
+
+    <div class="sys guided" id="sys">
+      <div class="sys-bar">
+        <span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span>
+        <span class="url">helpdesk.fakecompany.example</span><span>Support Console</span>
+      </div>
+      <div class="sys-body">
+        <div class="queue">
+          <h4>Open tickets</h4>
+          <div class="tk" data-step="1" id="tk1"><b>#4821 Damaged item</b><small>Jordan P. · Refund request</small></div>
+          <div class="tk" data-wrong="1"><b>#4822 Login issue</b><small>Sam R. · Password reset</small></div>
+          <div class="tk" data-wrong="1"><b>#4823 Shipping delay</b><small>Alex M. · Order status</small></div>
+        </div>
+        <div class="detail" id="detail">
+          <div class="empty" id="empty">Select a ticket to begin</div>
+          <div class="hidden" id="ticket">
+            <h3>#4821 · Damaged item</h3>
+            <p style="color:#6B6290">"My mug arrived cracked. I'd like my money back, please."</p>
+            <div class="row">
+              <span class="badge">Order total: $24.99</span>
+              <span class="badge" id="vbadge">Identity: not verified</span>
+            </div>
+            <div class="row">
+              <button class="sbtn" data-step="2" id="b2">Verify identity</button>
+              <button class="sbtn" data-step="3" id="b3">Open refund panel</button>
+            </div>
+            <div class="panel hidden" id="rpanel">
+              <label for="amt">Refund amount</label>
+              <select id="amt" data-step="4">
+                <option value="">Choose…</option>
+                <option value="half">$12.50 (partial)</option>
+                <option value="full">$24.99 (full)</option>
+                <option value="store">$24.99 store credit</option>
+              </select>
+              <div class="row">
+                <button class="sbtn alt" data-step="5" id="b5">Submit refund</button>
+                <button class="sbtn alt" data-step="6" id="b6">Send confirmation</button>
+              </div>
+            </div>
+            <div class="done-banner hidden" id="done">Nice work! Refund processed and customer notified.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHEAT SHEET -->
+    <div class="cheat">
+      <h3>Cheat sheet: Refund workflow</h3>
+      <p class="sub">The same steps learners get as a job aid. In Guided mode it follows your progress.</p>
+      <ol id="cs">
+        <li>Open the customer's ticket from the queue</li>
+        <li>Verify the customer's identity</li>
+        <li>Open the refund panel</li>
+        <li>Select the amount that matches the damaged order</li>
+        <li>Submit the refund</li>
+        <li>Send the confirmation to the customer</li>
+      </ol>
+      <p class="tip">Tip: if the item arrived damaged, refund to the original payment method, not store credit.</p>
+    </div>
+
+    <div class="crmwrap" id="crm">
+      <span class="tag t3">Sandbox simulation</span><span class="tag t2">Hands-on practice</span>
+      <h2>CRM <span class="hl">simulation</span></h2>
+      <p class="lead">Answer a customer call, log a note, and move the deal forward in a safe CRM sandbox. Stuck? Press "Help me find it."</p>
+      <div class="crmframe"><iframe src="crm-simulation.html" title="CRM simulation: log a customer call" loading="lazy"></iframe></div>
+      <p class="crmlink"><a href="crm-simulation.html" target="_blank" rel="noopener">Open the CRM simulation in its own page ↗</a></p>
+    </div>
+
+    <div class="fit">
+      <h3>Built to fit your learning ecosystem</h3>
+      <div class="fitgrid">
+        <div class="fitc"><span class="ic">🧩</span><h4>Drop into Rise</h4><p>Embed simulations in a full e-learning course in Articulate Rise.</p></div>
+        <div class="fitc"><span class="ic">🧑‍🏫</span><h4>Stand-alone ILT practice</h4><p>Use as a hands-on activity in instructor-led training, no LMS needed.</p></div>
+        <div class="fitc"><span class="ic">🖥️</span><h4>Looks like your software</h4><p>Matched to your in-house systems so practice feels like the real thing.</p></div>
+        <div class="fitc"><span class="ic">💡</span><h4>Coaching built in</h4><p>Questions, scenarios, and guidance live inside the simulation itself.</p></div>
+      </div>
+    </div>
+
+    <div class="fit">
+      <div class="mini">
+        <h4>To match your system, I'd need</h4>
+        <ul>
+          <li><b>Screens</b>Screenshots or a screen recording of the workflow, with customer data masked</li>
+          <li><b>Process</b>The SOP or step-by-step steps learners must follow</li>
+          <li><b>Brand</b>Colors, fonts, and any UI conventions to match</li>
+          <li><b>Edge cases</b>Common mistakes and tricky scenarios to practice</li>
+          <li><b>Audience</b>Who the learners are and what success looks like</li>
+          <li><b>Delivery</b>Where it will live: Rise, ILT, or your LMS</li>
+          <li><b>Review</b>A subject matter expert to confirm accuracy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ILT -->
+<section id="ilt">
+  <div class="wrap split">
+    <div>
+      <span class="tag t2">Instructor-led training</span>
+      <h2>ILTs that facilitators <span class="hl">love to run.</span></h2>
+      <p class="lead">I build robust, standard instructor-led trainings. Every one comes with a full facilitation guide, plus a Spark Notes page that breaks the whole class down into a 15-minute read, so any facilitator can show up prepared.</p>
+      <p class="lead">I have also developed what I call the <b>digital ILT</b>: a self-paced version of a live class. An animated AI trainer teaches each lesson, learners ask questions in a chat, warm up with a quick icebreaker, and practice in a sandbox that looks like their real system. It keeps the feel of a live classroom, without needing a facilitator in the room.</p>
+      <a class="btn" style="background:var(--pink);color:#fff" href="facilitator-guide.html">View mock facilitator guide →</a>
+      <a class="btn" style="background:#fff;color:var(--ink);margin-top:14px" href="digital-ilt.html">View digital ILT sample →</a>
+    </div>
+    <div class="mini">
+      <h4>Inside every guide</h4>
+      <ul>
+        <li><b>15 min</b>Spark Notes course breakdown</li>
+        <li><b>Agenda</b>Timed, minute-by-minute flow</li>
+        <li><b>Script</b>Talking points and discussion questions</li>
+        <li><b>Sim</b>Practice activity with answer key</li>
+        <li><b>Prep</b>Materials, setup, and troubleshooting</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>What I <span class="hl">do</span></h2>
+    <p class="lead">A quick look at the tools and methods I bring to a project.</p>
+    <div class="grid3">
+      <div class="skill"><h3>AI-powered design</h3><p>Prompting, scripting, and generating interactive learning assets faster.</p></div>
+      <div class="skill"><h3>Interactive simulations</h3><p>Sandbox systems, branching scenarios, and practice environments.</p></div>
+      <div class="skill"><h3>Learning strategy</h3><p>Needs analysis, ADDIE/SAM, job aids, and evaluation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="avatar">NI</div>
+    <div>
+      <h2>About <span class="hl">Noelle</span></h2>
+      <p class="lead" style="margin-bottom:14px">I'm an instructional designer who started on the front lines of merchant support, so I know what it feels like to be handed a new tool and a long policy doc on the same day. Today I turn those workflows into scenario-based e-learning, hands-on simulations, job aids, and facilitator-ready training that people can actually use on the job.</p>
+      <span class="tag t1">Articulate Suite</span><span class="tag t2">Synthesia</span><span class="tag t3">Vyond</span><span class="tag t4">Canva</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Let's build something <span class="hl" style="background:var(--yellow);color:var(--ink)">fun.</span></h2>
+    <p class="lead">Open to new projects and roles.</p>
+    <a class="btn pink" href="mailto:Noelleidahosa@gmail.com">Noelleidahosa@gmail.com</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/noelle-idahosa-6262a5b6" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+
+<footer>© 2026 <b>Noelle Idahosa</b> · All scenarios and systems shown are fictional.</footer>
+
+<script>
+(function(){
+  const hints = [
+    "Start by opening ticket #4821 in the queue.",
+    "Good. Now verify the customer's identity before touching money.",
+    "Verified. Open the refund panel.",
+    "Choose the right refund amount for a damaged item.",
+    "Amount set. Submit the refund.",
+    "Almost there. Send the customer a confirmation."
+  ];
+  const wrongMsg = {
+    1:"That's a different ticket. Open #4821 (Damaged item).",
+    2:"Not yet. Verify identity first.",
+    3:"Not yet. Open the refund panel next.",
+    4:"Not yet. Pick the refund amount first.",
+    5:"Not yet. Submit the refund first.",
+    6:"Not yet. Send the confirmation last."
+  };
+  let step = 1, mode = "guided";
+  const $ = id => document.getElementById(id);
+  const sys = $("sys"), coach = $("coach");
+
+  function say(msg, cls){ coach.className = "coach " + (cls||""); coach.textContent = msg; }
+
+  function render(){
+    document.querySelectorAll(".target").forEach(e=>e.classList.remove("target"));
+    $("bar").style.width = ((step-1)/6*100) + "%";
+    const items = $("cs").children;
+    for(let i=0;i<items.length;i++){
+      items[i].className = (mode==="guided") ? (i+1<step ? "done" : (i+1===step ? "now" : "")) : "";
+    }
+    if(step<=6 && mode==="guided"){
+      const t = document.querySelector('[data-step="'+step+'"]');
+      if(t) t.classList.add("target");
+    }
+    if(step===7){ $("done").classList.remove("hidden"); say("Simulation complete. Hit Reset to try again, or switch to Challenge mode.","good"); }
+  }
+
+  function attempt(n){
+    if(n===step){
+      if(n===1){ $("tk1").classList.add("sel"); $("empty").classList.add("hidden"); $("ticket").classList.remove("hidden"); }
+      if(n===2){ $("vbadge").textContent="Identity: verified ✓"; $("vbadge").classList.add("ok"); }
+      if(n===3){ $("rpanel").classList.remove("hidden"); }
+      step++;
+      if(step<=6) say(mode==="guided" ? hints[step-1] : "Correct. Keep going.","good");
+      render();
+    } else if(step<=6){
+      say(mode==="guided" ? wrongMsg[n] : "Hmm, that's not the right move. Think about the order of the workflow.","bad");
+    }
+  }
+
+  document.querySelectorAll("[data-step]").forEach(el=>{
+    const n = +el.dataset.step;
+    if(el.tagName==="SELECT"){
+      el.addEventListener("change",()=>{
+        if(!el.value) return;
+        if(step!==4){ attempt(4); el.value=""; return; }
+        if(el.value==="full") attempt(4);
+        else { say(el.value==="half" ? "A partial refund won't cover a damaged item. Refund the full amount." : "Damaged items go back to the original payment method, not store credit.","bad"); el.value=""; }
+      });
+    } else {
+      el.addEventListener("click",()=>attempt(n));
+    }
+  });
+  document.querySelectorAll("[data-wrong]").forEach(el=>el.addEventListener("click",()=>{ if(step===1) say(wrongMsg[1],"bad"); }));
+
+  document.querySelectorAll("#mode button").forEach(b=>b.addEventListener("click",()=>{
+    mode = b.dataset.m;
+    document.querySelectorAll("#mode button").forEach(x=>x.classList.toggle("on",x===b));
+    sys.classList.toggle("guided", mode==="guided");
+    render();
+  }));
+
+  function reset(){
+    step = 1;
+    $("tk1").classList.remove("sel"); $("empty").classList.remove("hidden"); $("ticket").classList.add("hidden");
+    $("vbadge").textContent="Identity: not verified"; $("vbadge").classList.remove("ok");
+    $("rpanel").classList.add("hidden"); $("done").classList.add("hidden"); $("amt").value="";
+    say("Your task: a customer wants a refund for a damaged order. Start by opening their ticket.");
+    render();
+  }
+  $("reset").addEventListener("click",reset);
+  render();
+})();
+</script>
+<script>(function(){var b=document.getElementById("menubtn"),l=document.getElementById("navlist");b.addEventListener("click",function(){var o=l.classList.toggle("open");b.setAttribute("aria-expanded",o)});l.addEventListener("click",function(e){if(e.target.tagName==="A"){l.classList.remove("open");b.setAttribute("aria-expanded","false")}})})();</script>
+</body>
+</html>

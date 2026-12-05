@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 40'%3E%3Ccircle cx='18' cy='20' r='14' fill='%23FF2E93'/%3E%3Crect x='22' y='8' width='24' height='24' rx='4' fill='%236C2BFF' fill-opacity='.9'/%3E%3C/svg%3E">
+<meta name="description" content="Practice logging a customer call in a CRM sandbox, with a Help me find it button and in-the-moment coaching. A fictional sample by Noelle Idahosa.">
+<meta property="og:title" content="CRM Simulation | Noelle Idahosa">
+<meta property="og:description" content="Practice logging a customer call in a CRM sandbox, with a Help me find it button and in-the-moment coaching. A fictional sample by Noelle Idahosa.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<title>CRM Simulation | Noelle Idahosa</title>
+<style>
+  :root{--ink:#14102B;--ink2:#1E1840;--pink:#FF2E93;--pink-soft:#FFD6EA;--violet:#6C2BFF;--yellow:#FFD23F;--teal:#00D1B2;--paper:#FFFBF5;--line:#E9E3F5;
+        --blue:#0176D3;--navy:#032D60;--green:#2E844A;--gray:#F3F3F3;--bd:#DDDBDA;--tx:#181818;--tx2:#5C5C5C}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .ph{background:var(--yellow);font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:99px;text-transform:uppercase;white-space:nowrap}
+  .hidden{display:none!important}
+  nav.top{background:var(--ink);border-bottom:3px solid var(--pink);padding:16px 0}
+  nav.top .wrap{display:flex;justify-content:space-between;align-items:center}
+  nav.top a{color:#fff;font-weight:800;text-decoration:none}nav.top a span{color:var(--pink)}
+  header{background:var(--ink);color:#fff;padding:44px 0 52px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;background:var(--violet)}
+  header::before{content:"";position:absolute;right:130px;bottom:-40px;width:90px;height:90px;border-radius:50%;background:var(--pink)}
+  header .wrap{position:relative;z-index:2}
+  .eyebrow{display:inline-block;background:var(--pink);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:99px;margin-bottom:14px}
+  h1{font-size:clamp(28px,4.8vw,50px);line-height:1.05;letter-spacing:-.03em;font-weight:900;max-width:680px}
+  header p{margin-top:12px;color:#DCD6F5;max-width:560px}
+  main{padding:40px 0 60px}
+
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px}
+  .progress{flex:1;min-width:160px;height:14px;background:#fff;border:3px solid var(--ink);border-radius:99px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--violet));transition:width .3s}
+  .pbtn{font-weight:800;font-size:14px;font-family:inherit;border:3px solid var(--ink);background:var(--pink);color:#fff;padding:8px 16px;border-radius:10px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+  .pbtn:hover{transform:translate(1px,1px)}.pbtn:disabled{opacity:.4;cursor:default}
+  .rbtn{font-weight:800;font-size:13px;font-family:inherit;border:3px solid var(--ink);background:#fff;padding:7px 14px;border-radius:8px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+  .coach{background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;margin-bottom:16px;font-weight:600;border-left:8px solid var(--yellow)}
+  .coach.bad{border-left-color:var(--pink);animation:shake .3s}.coach.good{border-left-color:var(--teal)}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  /* frame */
+  .sys{border:4px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;box-shadow:10px 10px 0 var(--ink)}
+  .sys-bar{background:var(--ink);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:13px}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .url{margin-left:12px;background:var(--ink2);padding:3px 14px;border-radius:99px;color:#B9B0E0;flex:1;max-width:360px}
+
+  /* fake CRM (generic cloud-CRM look) */
+  .app{position:relative;height:580px;display:flex;flex-direction:column;background:var(--gray);color:var(--tx);font-family:"Segoe UI",system-ui,sans-serif;font-size:13px}
+  .gnav{background:#fff;display:flex;align-items:center;gap:14px;padding:8px 14px;border-bottom:1px solid var(--bd)}
+  .launch{display:grid;grid-template-columns:repeat(3,5px);gap:3px;padding:6px;border-radius:6px}
+  .launch i{width:5px;height:5px;background:var(--tx2);border-radius:50%}
+  .gsearch{flex:1;max-width:420px;border:1px solid var(--bd);border-radius:6px;padding:6px 10px;color:var(--tx2);background:var(--gray);cursor:text}
+  .gnav .sp{flex:1}
+  .av{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:11px}
+  .tabs{background:#fff;display:flex;align-items:stretch;border-bottom:1px solid var(--bd);overflow-x:auto;padding-left:14px}
+  .appname{font-weight:700;font-size:15px;padding:10px 18px 10px 0;margin-right:6px;white-space:nowrap}
+  .tab{padding:10px 14px;cursor:pointer;color:#444;white-space:nowrap;border-bottom:3px solid transparent}
+  .tab:hover{background:var(--gray)}
+  .tab.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+  .view{flex:1;overflow:auto;padding:14px}
+  .card{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:12px 14px}
+  .card h4{font-size:14px;margin-bottom:8px}
+  table.l{width:100%;border-collapse:collapse}
+  table.l th{text-align:left;background:var(--gray);padding:8px 10px;font-size:11px;text-transform:uppercase;color:var(--tx2);border-bottom:1px solid var(--bd)}
+  table.l td{padding:9px 10px;border-bottom:1px solid var(--bd)}
+  table.l td a{color:var(--blue);cursor:pointer;font-weight:600}
+  table.l tr.r:hover{background:#F7FBFF}
+  .hi{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .ico{width:36px;height:36px;border-radius:6px;background:#FCB95B;display:grid;place-items:center;font-size:18px}
+  .hi .t small{color:var(--tx2);display:block;font-size:11px}
+  .hi .t b{font-size:17px}
+  .hi .sp{flex:1}
+  .hb{border:1px solid var(--bd);background:#fff;color:var(--blue);font-weight:600;border-radius:5px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit}
+  .hfields{display:flex;gap:28px;flex-wrap:wrap;margin-top:10px}
+  .hfields small{display:block;color:var(--tx2);font-size:11px}
+  .pathrow{display:flex;align-items:center;gap:10px;margin:10px 0}
+  .path{display:flex;flex:1}
+  .path span{flex:1;text-align:center;padding:9px 6px 9px 14px;margin-right:-6px;background:#E5E5E5;color:#444;font-size:12px;font-weight:600;cursor:pointer;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);white-space:nowrap}
+  .path span:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+  .path span.done{background:var(--green);color:#fff}.path span.done::before{content:"✓ "}
+  .path span.cur{background:var(--blue);color:#fff}
+  .path span.sel{background:var(--navy);color:#fff}
+  .mark{background:var(--blue);color:#fff;border:0;border-radius:5px;padding:9px 14px;font-weight:600;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .cols{display:grid;grid-template-columns:1.7fr 1fr;gap:12px}
+  .dtabs{display:flex;gap:18px;border-bottom:1px solid var(--bd);margin-bottom:10px}
+  .dtabs span{padding:6px 0;color:var(--tx2);cursor:pointer}.dtabs span.on{color:var(--blue);border-bottom:3px solid var(--blue);font-weight:600}
+  .fg{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+  .fg small{display:block;color:var(--tx2);font-size:11px}.fg div{border-bottom:1px solid var(--bd);padding-bottom:5px}
+  .prod a{color:var(--blue);font-weight:600}
+  .okbar{background:#E3F3E8;border:1px solid var(--green);color:#194E31;border-radius:6px;padding:8px 12px;margin-bottom:10px;font-weight:600}
+
+  .util{background:#fff;border-top:1px solid var(--bd);display:flex;gap:2px;padding:0 6px;height:34px;align-items:stretch}
+  .ub{padding:0 14px;display:flex;align-items:center;gap:6px;cursor:pointer;color:#444;border-radius:4px 4px 0 0;font-size:12px}
+  .ub:hover{background:var(--gray)}
+
+  .pop{position:absolute;bottom:34px;width:300px;background:#fff;border:1px solid var(--bd);border-radius:8px 8px 0 0;box-shadow:0 -2px 14px rgba(0,0,0,.18);z-index:20}
+  .pop.r{right:12px}.pop.l{left:12px}
+  .pop .ph2{background:var(--navy);color:#fff;padding:8px 12px;font-weight:600;border-radius:7px 7px 0 0;display:flex;justify-content:space-between}
+  .pop .bd{padding:12px;max-height:300px;overflow:auto}
+  #ring .ph2{background:var(--green);animation:ringbg 1s infinite}
+  @keyframes ringbg{50%{background:#1f5f35}}
+  .call-row{display:flex;gap:8px;margin-top:10px}
+  .ans{flex:1;background:var(--green);color:#fff;border:0;border-radius:5px;padding:9px;font-weight:700;cursor:pointer;font-family:inherit}
+  .dec{flex:1;background:#BA0517;color:#fff;border:0;border-radius:5px;padding:9px;font-weight:700;cursor:pointer;font-family:inherit}
+  .say{background:var(--gray);border-radius:8px;padding:8px 10px;margin-top:8px;font-style:italic}
+  .you{background:#E8F4FD;border-radius:8px;padding:8px 10px;margin-top:8px;color:#014486}
+  .nbtn{background:var(--blue);color:#fff;border:0;border-radius:5px;padding:6px 16px;font-weight:600;cursor:pointer;font-family:inherit}
+  .nrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--tx2)}
+  textarea{width:100%;height:84px;border:1px solid var(--bd);border-radius:5px;padding:8px;font-family:inherit;font-size:13px;resize:none}
+  .ins{color:var(--blue);cursor:pointer;font-size:12px;font-weight:600;display:inline-block;margin:4px 0 8px}
+  .note{border-top:1px solid var(--bd);padding:8px 0}
+  .note a{color:var(--blue);font-weight:600}.note small{display:block;color:var(--tx2)}
+  .note.new{background:#F1FAF4}
+
+  .target{animation:pulse 1.1s infinite;outline:4px solid var(--pink);outline-offset:3px;position:relative;z-index:30}
+  @keyframes pulse{50%{outline-color:var(--yellow);outline-offset:7px}}
+
+  .cheat{margin-top:34px;background:var(--yellow);border:4px solid var(--ink);border-radius:18px;padding:24px 26px;box-shadow:8px 8px 0 var(--pink)}
+  .cheat h3{font-size:24px;font-weight:900;margin-bottom:4px}.cheat .sub{margin-bottom:14px;font-weight:600}
+  .cheat ol{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
+  .cheat li{counter-increment:s;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 14px 10px 54px;position:relative;font-size:15px}
+  .cheat li::before{content:counter(s);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;display:grid;place-items:center}
+  .cheat li.now{background:var(--pink);color:#fff}.cheat li.now::before{background:#fff;color:var(--pink)}
+  .cheat li.done{background:#CFF7EF;text-decoration:line-through;text-decoration-color:rgba(20,16,43,.4)}
+  .cheat li.done::before{content:"✓";background:var(--teal);color:var(--ink)}
+  .tip{margin-top:14px;font-weight:700}
+  .fine{margin-top:18px;font-size:13px;color:#6B6290}
+  footer{background:var(--ink);color:#B9B0E0;text-align:center;padding:22px;font-size:14px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}.pathrow{flex-direction:column;align-items:stretch}.app{height:640px}.pop{width:250px}}
+.embedded nav.top,.embedded header,.embedded footer,.embedded .fine{display:none!important}.embedded main{padding:14px 0 20px}.embedded body{background:#fff}
+</style>
+<script>if(window.top!==window.self)document.documentElement.className+=" embedded"</script>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a href="index.html">← noelle<span>.</span>idahosa</a><span class="ph">Mock sample</span></div></nav>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">Anonymous Tech Company · Sample</span>
+    <h1>Take a customer call, log it, and move the deal forward</h1>
+    <p>A beginner-friendly CRM practice scenario. Stuck? Press "Help me find it."</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="toolbar">
+      <button class="pbtn" id="help">🔍 Help me find it</button>
+      <div class="progress"><i id="bar"></i></div>
+      <button class="rbtn" id="reset">Reset</button>
+    </div>
+    <div class="coach" id="coach"></div>
+
+    <div class="sys" id="sys">
+      <div class="sys-bar">
+        <span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span>
+        <span class="url">crm.northbeam-sample.example</span><span>Sales Console</span>
+      </div>
+
+      <div class="app" id="app">
+        <div class="gnav">
+          <div class="launch"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="gsearch" data-decoy>🔍 Search opportunities, contacts…</div>
+          <div class="sp"></div><div class="av" data-decoy>NI</div>
+        </div>
+        <div class="tabs">
+          <div class="appname">Northbeam Sales</div>
+          <div class="tab on" id="tHome" data-decoy>Home</div>
+          <div class="tab" id="tOpp" data-step="2">Opportunities</div>
+          <div class="tab" data-decoy>Leads</div>
+          <div class="tab" data-decoy>Tasks</div>
+          <div class="tab" data-decoy>Accounts</div>
+          <div class="tab" data-decoy>Contacts</div>
+          <div class="tab" data-decoy>Reports</div>
+        </div>
+
+        <!-- HOME -->
+        <div class="view" id="vHome">
+          <div class="card"><h4>Today's agenda</h4>
+            <p style="color:var(--tx2)">No meetings scheduled. You're on the phones this afternoon.</p></div>
+          <div class="card" style="margin-top:12px"><h4>My open tasks</h4>
+            <p style="color:var(--tx2)">Send brochure to Orbit Bakery · Due today</p></div>
+        </div>
+
+        <!-- LIST -->
+        <div class="view hidden" id="vList">
+          <div class="card">
+            <h4>Opportunities · Recently Viewed</h4>
+            <table class="l">
+              <tr><th>Opportunity name</th><th>Account</th><th>Stage</th><th>Amount</th><th>Close date</th></tr>
+              <tr class="r" id="row1" data-step="3"><td><a>Maple Corner Café – Espresso Machines</a></td><td>Maple Corner Café</td><td>Proposal</td><td>$18,500</td><td>12/15/2026</td></tr>
+              <tr class="r" data-decoy><td><a>Orbit Bakery – Ovens</a></td><td>Orbit Bakery</td><td>Qualification</td><td>$42,000</td><td>01/20/2027</td></tr>
+              <tr class="r" data-decoy><td><a>Harbor Diner – POS Upgrade</a></td><td>Harbor Diner</td><td>Prospecting</td><td>$9,800</td><td>02/05/2027</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- RECORD -->
+        <div class="view hidden" id="vRec">
+          <div class="okbar hidden" id="done">✓ Nice work! Call logged and the opportunity moved to Negotiation.</div>
+          <div class="card">
+            <div class="hi">
+              <div class="ico">💼</div>
+              <div class="t"><small>Opportunity</small><b>Maple Corner Café – Espresso Machines</b></div>
+              <div class="sp"></div>
+              <button class="hb" data-decoy>+ Follow</button><button class="hb" data-decoy>Edit</button><button class="hb" data-decoy>Delete</button>
+            </div>
+            <div class="hfields">
+              <div><small>Account name</small>Maple Corner Café</div>
+              <div><small>Close date</small>12/15/2026</div>
+              <div><small>Amount</small>$18,500.00</div>
+              <div><small>Owner</small>Noelle I.</div>
+            </div>
+          </div>
+          <div class="pathrow">
+            <div class="path" id="path">
+              <span data-decoy>Prospecting</span>
+              <span data-decoy>Qualification</span>
+              <span data-decoy>Proposal</span>
+              <span id="stNeg" data-step="8">Negotiation</span>
+              <span data-decoy>Closed</span>
+            </div>
+            <button class="mark" id="mark" data-step="9">Mark Stage as Complete</button>
+          </div>
+          <div class="cols">
+            <div class="card">
+              <div class="dtabs"><span data-decoy>Activity</span><span class="on">Details</span><span data-decoy>Chatter</span></div>
+              <div class="fg">
+                <div><small>Opportunity owner</small>Noelle I.</div><div><small>Amount</small>$18,500.00</div>
+                <div><small>Account name</small>Maple Corner Café</div><div><small>Close date</small>12/15/2026</div>
+                <div><small>Type</small>New customer</div><div><small>Stage</small><span id="fStage">Proposal/Price Quote</span></div>
+                <div><small>Lead source</small>Web</div><div><small>Probability</small>60%</div>
+              </div>
+            </div>
+            <div class="card prod"><h4>Products (1)</h4>
+              <a>Espresso Machine, 2-group</a><br><small style="color:var(--tx2)">Quantity: 2 · Price: $9,250.00</small></div>
+          </div>
+        </div>
+
+        <!-- UTILITY BAR -->
+        <div class="util">
+          <div class="ub" data-decoy>📞 Phone</div>
+          <div class="ub" id="uNotes" data-step="4">📝 Notes</div>
+          <div class="ub" data-decoy>🕘 History</div>
+        </div>
+
+        <!-- PHONE -->
+        <div class="pop r" id="ring">
+          <div class="ph2"><span>📞 Incoming call</span><span>Phone</span></div>
+          <div class="bd">
+            <b>Dana Whitfield</b><br><span style="color:var(--tx2)">Maple Corner Café · Existing lead</span>
+            <div class="call-row"><button class="ans" id="answer" data-step="1">Answer</button><button class="dec" data-decoy>Decline</button></div>
+          </div>
+        </div>
+        <div class="pop r hidden" id="call">
+          <div class="ph2"><span>📞 <span id="callStatus">On call</span></span><span id="timer">00:00</span></div>
+          <div class="bd">
+            <b>Dana Whitfield</b> <span style="color:var(--tx2)">· Maple Corner Café</span>
+            <div class="say">"Hi! I read the proposal and the price works for us. Can we start talking contract terms?"</div>
+            <div class="you"><b>Your job:</b> log the call in Notes and move the opportunity to the Negotiation stage.</div>
+          </div>
+        </div>
+
+        <!-- NOTES -->
+        <div class="pop l hidden" id="notes">
+          <div class="ph2"><span>📝 Notes</span><span>–</span></div>
+          <div class="bd">
+            <div class="nrow"><span>Recently viewed ▾</span><button class="nbtn" id="noteNew" data-step="5">New</button></div>
+            <div class="hidden" id="noteForm">
+              <textarea id="noteTxt" data-step="6" placeholder="Type a note about the call…"></textarea>
+              <span class="ins" id="ins">Insert suggested note</span><br>
+              <button class="nbtn" id="noteSave" data-step="7">Save</button>
+            </div>
+            <div id="noteList">
+              <div class="note"><a>Pricing discussion</a><small>11/20/2026 by Test User</small>Dana asked about volume discounts on 2+ machines.</div>
+              <div class="note"><a>Intro call</a><small>11/12/2026 by Test User</small>Café opening a second location in spring.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cheat">
+      <h3>Cheat sheet: Log a customer call</h3>
+      <p class="sub">The job aid learners keep. It tracks your progress as you go.</p>
+      <ol id="cs">
+        <li>Answer the incoming call in the Phone panel</li>
+        <li>Open the Opportunities tab</li>
+        <li>Open the customer's opportunity</li>
+        <li>Open Notes from the bar at the bottom</li>
+        <li>Click New to start a note</li>
+        <li>Type what the customer said</li>
+        <li>Save the note</li>
+        <li>Select the Negotiation stage in the path</li>
+        <li>Click Mark Stage as Complete</li>
+      </ol>
+      <p class="tip">Tip: log the call while the details are fresh, then update the stage the customer's words support.</p>
+    </div>
+    <p class="fine">This is a fictional system with a generic layout, built for demonstration. It is not affiliated with any real software product.</p>
+  </div>
+</main>
+<footer>Mock sample by Noelle Idahosa · All names, companies, and systems are fictional.</footer>
+
+<script>
+(function(){
+  const hints=[
+    "A customer is calling! Click Answer in the phone box at the bottom right.",
+    "You're on the call. Open the Opportunities tab at the top.",
+    "Click the Maple Corner Café opportunity in the list.",
+    "Let's log this call. Click Notes in the bar at the bottom left.",
+    "In the Notes panel, click New.",
+    "Type a quick note about the call, or click Insert suggested note.",
+    "Click Save.",
+    "Dana agreed on price. Click Negotiation in the stage path.",
+    "Last step: click Mark Stage as Complete."
+  ];
+  const where=[
+    "bottom-right corner, the ringing phone box","the row of tabs at the top","the first row in the table",
+    "very bottom-left of the console","the blue button at the top of the Notes panel","the white text box in the Notes panel",
+    "the blue button under the text box","the fourth arrow under the record title","the blue button at the end of the arrow row"
+  ];
+  const suggested="Dana called. She is happy with pricing and wants to discuss contract terms.";
+  let step=1,helpOn=false,secs=0,timer=null,cur=2,sel=null;
+  const $=id=>document.getElementById(id), coach=$("coach");
+  const say=(m,c)=>{coach.className="coach "+(c||"");coach.textContent=m};
+
+  function view(v){
+    ["vHome","vList","vRec"].forEach(id=>$(id).classList.toggle("hidden",id!==v));
+    $("tHome").classList.toggle("on",v==="vHome");
+    $("tOpp").classList.toggle("on",v!=="vHome");
+  }
+  function render(){
+    document.querySelectorAll(".target").forEach(e=>e.classList.remove("target"));
+    $("bar").style.width=((step-1)/9*100)+"%";
+    [...$("cs").children].forEach((li,i)=>li.className=i+1<step?"done":i+1===step?"now":"");
+    if(step<=9&&helpOn){const t=document.querySelector('[data-step="'+step+'"]');if(t)t.classList.add("target")}
+    $("help").disabled=step>9;
+    [...$("path").children].forEach((s,i)=>{s.className=(i<cur?"done ":"")+(i===cur?"cur ":"")+(sel===i?"sel":"")});
+  }
+  function tick(){secs++;const m=String(Math.floor(secs/60)).padStart(2,"0"),s=String(secs%60).padStart(2,"0");$("timer").textContent=m+":"+s}
+  function act(n){
+    if(n===1){$("ring").classList.add("hidden");$("call").classList.remove("hidden");secs=0;$("timer").textContent="00:00";timer=setInterval(tick,1000)}
+    if(n===2)view("vList");
+    if(n===3)view("vRec");
+    if(n===4)$("notes").classList.remove("hidden");
+    if(n===5){$("noteForm").classList.remove("hidden");$("noteTxt").focus()}
+    if(n===7){
+      const d=document.createElement("div");d.className="note new";d.id="newNote";
+      d.innerHTML="<a>Call with Dana</a><small>11/24/2026 by You</small>";
+      const p=document.createElement("span");p.textContent=$("noteTxt").value;d.appendChild(p);
+      $("noteList").prepend(d);$("noteForm").classList.add("hidden");
+    }
+    if(n===8)sel=3;
+    if(n===9){
+      cur=3;sel=null;$("fStage").textContent="Negotiation/Review";$("done").classList.remove("hidden");
+      clearInterval(timer);$("callStatus").textContent="Call ended";
+    }
+  }
+  function attempt(n){
+    if(n<step)return;
+    if(n>step){say("Not yet. "+hints[step-1],"bad");return}
+    act(n);step++;helpOn=false;
+    if(step<=9)say(hints[step-1],"good");
+    else say("You did it! Call answered, note logged, and the deal moved to Negotiation. Hit Reset to try again.","good");
+    render();
+  }
+  function decoy(){if(step>9)return;say("That's not part of this task. "+hints[step-1],"bad")}
+
+  document.querySelectorAll("[data-step]").forEach(el=>{
+    if(el.tagName==="TEXTAREA")return;
+    el.addEventListener("click",()=>attempt(+el.dataset.step));
+  });
+  document.querySelectorAll("[data-decoy]").forEach(el=>el.addEventListener("click",decoy));
+  $("noteTxt").addEventListener("input",()=>{if(step===6&&$("noteTxt").value.trim().length>=5)attempt(6)});
+  $("ins").addEventListener("click",()=>{if(step<6)return;$("noteTxt").value=suggested;if(step===6)attempt(6)});
+
+  $("help").addEventListener("click",()=>{
+    if(step>9)return;helpOn=true;
+    say(hints[step-1]+" Look for the pulsing pink outline ("+where[step-1]+").","good");
+    render();
+    const t=document.querySelector('[data-step="'+step+'"]');if(t&&t.scrollIntoView)t.scrollIntoView({block:"nearest"});
+  });
+  $("reset").addEventListener("click",()=>{
+    step=1;helpOn=false;cur=2;sel=null;clearInterval(timer);
+    view("vHome");
+    ["notes","call","noteForm","done"].forEach(id=>$(id).classList.add("hidden"));
+    $("ring").classList.remove("hidden");$("callStatus").textContent="On call";
+    $("noteTxt").value="";const nn=$("newNote");if(nn)nn.remove();
+    $("fStage").textContent="Proposal/Price Quote";
+    say("Scenario: you're a sales rep and the phone is ringing. If you get lost, press “Help me find it.”");
+    render();
+  });
+  say("Scenario: you're a sales rep and the phone is ringing. If you get lost, press “Help me find it.”");
+  render();
+})();
+</script>
+</body>
+</html>
